@@ -1,0 +1,44 @@
+# milestone|role(house/heat/pm/all)|priority(must/should/could)|title|body   ('\n' = new line)
+0|pm|must|Create repo, protect main, invite teammates|Buat repo, aktifkan proteksi branch `main` (wajib PR + 1 review), undang dua rekan, isi CODEOWNERS.
+0|pm|must|Fill and agree on the Team Charter|Charter sudah terisi (alat, jam sync Senin 19.00 WIB, batas respons). Baca bersama di kickoff, revisi bila perlu, lalu setiap anggota mengonfirmasi lewat komentar.
+0|all|must|Verify MATLAB, Simulink and Simscape access|Setiap anggota menjalankan `ver` dan menempelkan hasilnya di komentar. Pastikan Simulink dan Simscape tersedia (lisensi kampus atau MATLAB Online).
+0|pm|must|Map official project tasks to our milestones|Salin tugas dan deliverable resmi dari halaman proyek MathWorks ke `docs/06-official-task-mapping.md`, lalu cocokkan dengan milestone. Tambahkan issue untuk tugas yang belum tercakup.
+0|all|must|Decide baseline assumptions (house type, heaters, weather data)|Keputusan awal sudah tercatat di `docs/decision-log.md` (rumah acuan, tiga teknologi pemanas, cuaca, solver). Konfirmasi atau revisi bersama di kickoff.
+0|pm|must|Draft interface contract v0.1|Sempurnakan `docs/02-interface-contract.md` bersama kedua rekan di sync pertama.
+1|house|must|House v0.1: single-zone lumped thermal model|Model satu zona dengan hambatan termal R dan kapasitas C (Simscape). Input suhu luar. Output `T_in`. Parameter terbuka di mask. Simpan di `models/house_thermal/`.
+1|house|must|Agree weather data source with Integrator|Putuskan hari musim dingin tipikal dan profil tahunan. Catat di `data/README.md`. Cadangan: profil sinusoidal sintetis.
+1|heat|must|Heater v0.1: ideal heater with P_elec|Blok pemanas ideal (resistif, COP = 1) dengan keluaran `Q_heat`, `P_elec`, `COP`. Simpan di `models/heating_system/`.
+1|heat|must|Collect COP and spec data for heat pump and storage radiator|Kumpulkan kurva COP vs suhu luar dan spesifikasi storage radiator dari datasheet atau literatur. Catat sumbernya di `models/heating_system/README.md`.
+1|pm|must|Build stubs: weather source, thermostat, logger|Blok pengganti sederhana di `models/integrated/` agar tiap model bisa diuji sendiri.
+1|pm|must|Freeze interface contract v1.0|Bekukan kontrak setelah disetujui ketiganya. Tambahkan `analysis/check_interface.m`.
+2|pm|must|Integrate house v0.1 + ideal heater + thermostat|Simulasi satu hari loop tertutup berjalan dari satu skrip. Ini "walking skeleton".
+2|pm|must|compute_kpis end-to-end on skeleton output|Jalankan `analysis/compute_kpis.m` pada hasil skeleton, hasilkan energi, COP harian, ketidaknyamanan.
+2|house|must|Validation V2 and V3 on lumped house|Keadaan tunak dan konstanta waktu dibandingkan dengan hitung tangan. Simpan di `results/validation/`.
+2|heat|must|Validation V4: resistive heater P_elec = Q_heat|Buktikan COP = 1 di semua waktu. Simpan di `results/validation/`.
+2|all|must|Cross-review #1|Setiap orang me-review pekerjaan orang lain dengan `docs/templates/cross-review-checklist.md`.
+3|house|must|Multi-layer wall conduction|Dinding berlapis, parameter U per elemen di mask.
+3|house|must|Convection and radiation (interior and exterior)|Perpindahan panas konveksi dan radiasi di permukaan.
+3|house|should|Infiltration, windows, solar and internal gains|Infiltrasi (ACH), jendela, `Q_solar`, `Q_int` sesuai kontrak.
+3|house|must|Thermal mass (inertia)|Kapasitas panas struktur dan `T_mass`.
+3|house|could|Multi-zone extension|Hanya jika jadwal aman.
+3|heat|must|Storage radiator model|Pengisian (malam), pelepasan (siang), logika tarif off-peak jika relevan.
+3|heat|must|Heat pump model|COP vs `T_amb`, batas kapasitas. Opsional: penalti defrost.
+3|heat|should|Control logic: hysteresis and schedule|Termostat histeresis dan jadwal `T_set`.
+3|pm|must|Wrap blocks as library subsystems with masks|Subsystem/library dengan antarmuka sesuai kontrak, jalankan `check_interface`.
+3|pm|must|Define scenario matrix and scenario runner|Matriks: cuaca x insulasi x teknologi pemanas. Skrip `analysis/run_scenarios.m`.
+3|all|must|Mid-point milestone review|Gate review dengan `docs/templates/milestone-review.md`.
+4|pm|must|Integrate detailed models; tune solver and MaxStep|Gabungkan model detail, putuskan solver, catat di decision log.
+4|pm|must|Run scenario matrix: typical winter day and annual profile|Jalankan semua skenario Must, simpan ringkasan di `results/`.
+4|all|should|Integration debugging support (time-boxed)|Peran 1 dan 2 membantu lewat issue, maks. 1 hari per masalah.
+4|all|must|Validation report V1-V7|Semua uji validasi dijalankan, hasil di `results/validation/`.
+4|all|must|Cross-review #2|Review silang model terintegrasi.
+5|pm|must|KPI computation and plots (daily and annual efficiency)|Energi, COP, beban puncak, ketidaknyamanan. Simpan plot di `results/figures/`.
+5|pm|should|Sensitivity analysis (insulation, setpoint, weather)|Ubah satu parameter sekali, catat arah dan besar efeknya.
+5|heat|must|Heater technology comparison write-up|Ringkasan perbandingan teknologi pemanas dengan bukti grafik.
+5|house|must|Building-side findings write-up|Dampak insulasi, inersia, infiltrasi terhadap kebutuhan energi.
+5|pm|must|Recommendations for Individual, Industry, Government|Isi `docs/05-recommendations-outline.md`, tiap rekomendasi punya bukti dan batasan.
+5|all|must|Report draft review|Review silang draf laporan.
+6|pm|must|Final report and presentation or demo video|Laporan final dan materi presentasi.
+6|all|must|Reproducibility test from a fresh clone|Clone baru, jalankan skrip utama, angka harus sama dengan laporan.
+6|pm|must|Release v1.0 and clean README|Rapikan README hasil, buat GitHub Release `v1.0`.
+6|all|should|Team retrospective (30 minutes)|Apa yang berjalan baik, apa yang diubah.

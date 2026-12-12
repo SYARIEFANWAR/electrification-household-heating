@@ -1,0 +1,29 @@
+name: Task
+description: A piece of work that belongs to a milestone
+labels: ["type:task"]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Owner role
+      options: ["House thermal modeler", "Heating system modeler", "Integrator / Analyst (PM)"]
+    validations: { required: true }
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What exists when this is done?
+    validations: { required: true }
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done
+      value: |
+        - [ ] Runs from a fresh MATLAB session
+        - [ ] Result (plot / number) attached
+        - [ ] Cross-reviewed by a teammate
+    validations: { required: true }
+  - type: input
+    id: due
+    attributes:
+      label: Target date

@@ -1,0 +1,17 @@
+name: Blocker
+description: Something stops you from continuing. Post it early, the 24h response rule applies
+labels: ["type:blocker", "status:blocked"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is blocked and why?
+    validations: { required: true }
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you already try?
+  - type: input
+    id: who
+    attributes:
+      label: Who can unblock it?

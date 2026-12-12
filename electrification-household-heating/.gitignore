@@ -1,0 +1,16 @@
+# MATLAB / Simulink
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+*.log
+*.mat.bak
+resources/project/
+work/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Large generated output (keep summaries, not raw dumps)
+results/raw/

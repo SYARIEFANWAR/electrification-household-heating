@@ -1,0 +1,20 @@
+name: Interface change
+description: Propose a change to signals, units, sign conventions or sample time between models
+labels: ["type:interface-change"]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Which signal / unit / port, old value, new value
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it needed?
+    validations: { required: true }
+  - type: textarea
+    id: impact
+    attributes:
+      label: Which models break?
+      description: House model, heating model, integrated model, analysis scripts

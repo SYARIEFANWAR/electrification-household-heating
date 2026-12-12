@@ -1,0 +1,9 @@
+# Simulink models are binary: never auto-merge them
+*.slx binary
+*.slxp binary
+*.mdl -diff -merge
+*.mat binary
+*.fig binary
+*.sldd binary
+*.mlx binary
+* text=auto
