@@ -4,7 +4,7 @@ Pemodelan dan simulasi **rumah tinggal yang dipanaskan secara listrik** di MATLA
 
 Proyek ini mengacu pada proyek **Electrification of Household Heating** di [MATLAB and Simulink Challenge Project Hub](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Electrification%20of%20Household%20Heating).
 
-![Gambaran sistem: rumah, kehilangan panas, pemanas listrik, dan jaringan listrik](electrification-household-heating/docs/images/hero-concept.png)
+![Gambaran sistem: rumah, kehilangan panas, pemanas listrik, dan jaringan listrik](electrification%20household%20heating/docs/images/hero-concept.png)
 
 *Ilustrasi konsep, bukan hasil simulasi.*
 
@@ -20,17 +20,17 @@ Rumah kehilangan panas lewat dinding, jendela, atap, dan infiltrasi udara, dan m
 
 Rumah disederhanakan menjadi jaringan RC: suhu = tegangan, aliran panas = arus, massa termal = kapasitor.
 
-![Jaringan RC model termal rumah](electrification-household-heating/docs/images/house-rc-network.png)
+![Jaringan RC model termal rumah](electrification%20household%20heating/docs/images/house-rc-network.png)
 
 ### Tiga teknologi pemanas
 
-![Perbandingan resistif, storage radiator, dan heat pump](electrification-household-heating/docs/images/heater-technologies.png)
+![Perbandingan resistif, storage radiator, dan heat pump](electrification%20household%20heating/docs/images/heater-technologies.png)
 
 ### Arsitektur model
 
-![Arsitektur model dan pemilik tiap bagian](electrification-household-heating/docs/images/architecture.png)
+![Arsitektur model dan pemilik tiap bagian](electrification%20household%20heating/docs/images/architecture.png)
 
-*Semua gambar di bagian ini adalah ilustrasi konsep. Sumber SVG ada di [`docs/images/src/`](electrification-household-heating/docs/images/src/).*
+*Semua gambar di bagian ini adalah ilustrasi konsep. Sumber SVG tersedia di [docs/images/src/](electrification%20household%20heating/docs/images/src/).*
 
 ## Tim dan peran
 
@@ -40,11 +40,11 @@ Rumah disederhanakan menjadi jaringan RC: suhu = tegangan, aliran panas = arus, 
 | 2. Modeler Sistem Pemanas | Michael Aditya Patria Wijanarko | Teknologi pemanas listrik, COP, konsumsi | Blok pemanas + perhitungan COP (`models/heating_system/`) |
 | 3. Integrator, Analis, **PM** | Syarief Choirul Anwar | Integrasi, validasi, analisis data, rekomendasi, jadwal | Model terintegrasi, grafik efisiensi, rekomendasi (`models/integrated/`, `analysis/`, `docs/`) |
 
-Kepemilikan file: **satu file `.slx` = satu pemilik.** Detail aturan ada di [`electrification-household-heating/docs/00-team-charter.md`](electrification-household-heating/docs/00-team-charter.md).
+Kepemilikan file: **satu file `.slx` = satu pemilik.** Detail aturan ada di [00-team-charter.md](electrification%20household%20heating/docs/00-team-charter.md).
 
 ## Peta jalan (12 minggu)
 
-![Peta jalan 12 minggu dan pembagian kerja](electrification-household-heating/docs/images/roadmap.png)
+![Peta jalan 12 minggu dan pembagian kerja](electrification%20household%20heating/docs/images/roadmap.png)
 
 | Milestone | Minggu | Hasil utama |
 |---|:---:|---|
@@ -56,7 +56,7 @@ Kepemilikan file: **satu file `.slx` = satu pemilik.** Detail aturan ada di [`el
 | **M5** Analisis dan Rekomendasi | 10-11 | Efisiensi harian dan tahunan, sensitivitas, draf laporan |
 | **M6** Finalisasi | 12 | Laporan, demo, rilis `v1.0`, uji reproduksi |
 
-Rincian, gate review, dan Gantt: [`electrification-household-heating/docs/01-project-plan.md`](electrification-household-heating/docs/01-project-plan.md).
+Rincian, gate review, dan Gantt tersedia di [01-project-plan.md](electrification%20household%20heating/docs/01-project-plan.md).
 
 ### Status
 
@@ -73,45 +73,48 @@ Rincian, gate review, dan Gantt: [`electrification-household-heating/docs/01-pro
 - **Komunikasi asinkron dulu.** Update harian 1 pesan (sebelum 20.00 WIB), batas respons 24 jam, blocker dilaporkan hari itu juga.
 - **Sync mingguan 30 menit** untuk mengunci antarmuka, bukan mengerjakan tugas.
 - **Cross-review** di setiap milestone, oleh orang yang bukan pembuatnya.
-- **Antarmuka adalah kontrak.** Sinyal, satuan, tanda arah panas, dan sample time ada di [`electrification-household-heating/docs/02-interface-contract.md`](electrification-household-heating/docs/02-interface-contract.md). Perubahan hanya lewat issue *Interface change*.
+- **Antarmuka adalah kontrak.** Sinyal, satuan, tanda arah panas, dan sample time ada di [02-interface-contract.md](electrification%20household%20heating/docs/02-interface-contract.md). Perubahan hanya lewat issue *Interface change*.
 - **Modular.** Setiap model bisa jalan sendiri dengan stub, jadi tidak ada yang menunggu model lain selesai total.
-- **Validasi tren dan relatif**, bukan pencocokan absolut ([`electrification-household-heating/docs/03-validation-plan.md`](electrification-household-heating/docs/03-validation-plan.md)).
+- **Validasi tren dan relatif**, bukan pencocokan absolut ([03-validation-plan.md](electrification%20household%20heating/docs/03-validation-plan.md)).
 
 ### Alur Git
 
-```
+```text
 main                 selalu bisa dijalankan, hanya lewat Pull Request
- ├─ house/<fitur>    Peran 1
- ├─ heater/<fitur>   Peran 2
- └─ integ/<fitur>    Peran 3
+ ├─ house/<fitur>     Peran 1
+ ├─ heater/<fitur>    Peran 2
+ └─ integ/<fitur>     Peran 3
 ```
 
 Pull Request butuh 1 reviewer yang bukan penulis (template ada di `.github/`). Karena `.slx` berformat biner, jangan pernah mengedit file milik orang lain.
 
 ## Memulai (PM, sekali saja)
 
-1. Buat repo kosong di GitHub, lalu push `README.md` dan folder `electrification-household-heating/` ini.
+1. Buat repo kosong di GitHub, lalu push `README.md` dan folder `electrification household heating/` ini.
 2. Di *Settings → Branches*, proteksi `main` (wajib PR dan 1 review) bila tersedia.
-3. Undang kedua rekan. Jika ingin, isi `electrification-household-heating/.github/CODEOWNERS` dengan username mereka (opsional).
+3. Undang kedua rekan. Jika ingin, isi `electrification household heating/.github/CODEOWNERS` dengan username mereka (opsional).
 4. Buat milestone dan issue awal secara otomatis:
 
 ```bash
 gh auth login                      # sekali saja
-DRY_RUN=1 ./electrification-household-heating/scripts/setup_github.sh   # lihat dulu apa yang akan dibuat
-START_DATE=2026-12-14 ./electrification-household-heating/scripts/setup_github.sh
-# opsional: tambahkan ASSIGNEE_HOUSE=<username> ASSIGNEE_HEAT=<username> agar issue otomatis ditugaskan
+
+DRY_RUN=1 bash "electrification household heating/scripts/setup_github.sh"   # lihat dulu apa yang akan dibuat
+
+START_DATE=2026-12-14 bash "electrification household heating/scripts/setup_github.sh"
 ```
+
+Opsional: tambahkan `ASSIGNEE_HOUSE=<username>` dan `ASSIGNEE_HEAT=<username>` sebelum menjalankan script agar issue otomatis ditugaskan.
 
 Skrip membuat 11 label, 7 milestone (M0-M6) dengan tenggat tiap Jumat, dan 43 issue awal lengkap dengan peran, prioritas (Must / Should / Could), dan Definition of Done. Aman dijalankan ulang: yang sudah ada dilewati. `START_DATE` adalah hari Senin minggu pertama.
 
-5. **Buka [`electrification-household-heating/docs/06-official-task-mapping.md`](electrification-household-heating/docs/06-official-task-mapping.md)** dan cocokkan rencana dengan daftar tugas resmi di halaman proyek MathWorks (Milestone 0).
+5. **Buka [06-official-task-mapping.md](electrification%20household%20heating/docs/06-official-task-mapping.md)** dan cocokkan rencana dengan daftar tugas resmi di halaman proyek MathWorks (Milestone 0).
 
 ## Struktur repositori
 
-```
+```text
 .
 ├── README.md
-└── electrification-household-heating/
+└── electrification household heating/
     ├── .github/                 # template issue dan PR, CODEOWNERS
     ├── docs/
     │   ├── 00-team-charter.md   # kontrak tim 1 halaman
@@ -146,7 +149,7 @@ Skrip membuat 11 label, 7 milestone (M0-M6) dengan tenggat tiap Jumat, dan 43 is
 | Ketidaknyamanan | Derajat-jam di bawah (setpoint − band) |
 | Waktu nyaman | Persen waktu dengan `|T_in − T_set| ≤ band` |
 
-Fungsi penghitungnya: [`electrification-household-heating/analysis/compute_kpis.m`](electrification-household-heating/analysis/compute_kpis.m).
+Fungsi penghitungnya: [compute_kpis.m](electrification%20household%20heating/analysis/compute_kpis.m).
 
 ## Hasil
 
@@ -154,18 +157,18 @@ Fungsi penghitungnya: [`electrification-household-heating/analysis/compute_kpis.
 
 | Model rumah (Simscape) | Model pemanas (Simscape) |
 |---|---|
-| ![Model rumah](electrification-household-heating/docs/images/simscape-house-model.png) | ![Model pemanas](electrification-household-heating/docs/images/simscape-heater-model.png) |
+| ![Model rumah](electrification%20household%20heating/docs/images/simscape-house-model.png) | ![Model pemanas](electrification%20household%20heating/docs/images/simscape-heater-model.png) |
 
 | Suhu dalam ruangan vs setpoint | Energi dan COP per teknologi |
 |---|---|
-| ![Hasil suhu](electrification-household-heating/docs/images/sim-result-temperature.png) | ![Hasil efisiensi](electrification-household-heating/docs/images/sim-result-efficiency.png) |
+| ![Hasil suhu](electrification%20household%20heating/docs/images/sim-result-temperature.png) | ![Hasil efisiensi](electrification%20household%20heating/docs/images/sim-result-efficiency.png) |
 
 ## Lisensi dan data
 
-Tentukan lisensi repo bersama tim. Catat sumber dan lisensi setiap data di `electrification-household-heating/data/README.md`.
+Tentukan lisensi repo bersama tim. Catat sumber dan lisensi setiap data di `electrification household heating/data/README.md`.
 
 ## Tim
 
-**Project Manager dan Integrator:** Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR))
-**Modeler Termal Rumah:** Muhammad Raiz Belyaa
+**Project Manager dan Integrator:** Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR))  
+**Modeler Termal Rumah:** Muhammad Raiz Belyaa  
 **Modeler Sistem Pemanas:** Michael Aditya Patria Wijanarko
