@@ -8,7 +8,7 @@ Proyek ini mengacu pada proyek **Electrification of Household Heating** di [MATL
 
 *Ilustrasi konsep, bukan hasil simulasi.*
 
-**Project Manager:** Syarief Choirul Anwar
+**Project Manager:** Syarief Choirul Anwar · **Target Selesai:** 30 Januari 2027
 
 ---
 
@@ -36,42 +36,33 @@ Rumah disederhanakan menjadi jaringan RC: suhu = tegangan, aliran panas = arus, 
 
 | Peran | Nama | Fokus | Deliverable |
 |---|---|---|---|
-| 1. Modeler Termal Rumah | Muhammad Raiz Belyaa | Fisika bangunan di Simscape: konduksi, konveksi, radiasi, inersia | Model rumah yang stabil (`models/house_thermal/`) |
-| 2. Modeler Sistem Pemanas | Michael Aditya Patria Wijanarko | Teknologi pemanas listrik, COP, konsumsi | Blok pemanas + perhitungan COP (`models/heating_system/`) |
-| 3. Integrator, Analis, **PM** | Syarief Choirul Anwar | Integrasi, validasi, analisis data, rekomendasi, jadwal | Model terintegrasi, grafik efisiensi, rekomendasi (`models/integrated/`, `analysis/`, `docs/`) |
+| 1. Modeler Termal Rumah | Muhammad Raiz Belyaa ([@R41ZzZ](https://github.com/R41ZzZ)) | Fisika bangunan di Simscape: konduksi, konveksi, radiasi, inersia | Model rumah yang stabil (`models/house_thermal/`) |
+| 2. Modeler Sistem Pemanas | Michael Aditya Patria Wijanarko ([@MadutttYa](https://github.com/MadutttYa)) | Teknologi pemanas listrik, COP, konsumsi | Blok pemanas + perhitungan COP (`models/heating_system/`) |
+| 3. Integrator, Analis, **PM** | Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR)) | Integrasi, validasi, analisis data, rekomendasi, jadwal | Model terintegrasi, grafik efisiensi, rekomendasi (`models/integrated/`, `analysis/`, `docs/`) |
 
 Kepemilikan file: **satu file `.slx` = satu pemilik.** Detail aturan ada di [00-team-charter.md](electrification%20household%20heating/docs/00-team-charter.md).
 
-## Peta jalan (12 minggu)
+## Peta jalan (23 Des 2026 – 30 Jan 2027)
 
-![Peta jalan 12 minggu dan pembagian kerja](electrification%20household%20heating/docs/images/roadmap.png)
-
-| Milestone | Minggu | Hasil utama |
+| Milestone | Tenggat | Hasil utama |
 |---|:---:|---|
-| **M0** Kickoff dan Setup | 1 | Repo, charter, pemetaan tugas resmi, asumsi dasar |
-| **M1** Fondasi Model | 2-3 | Rumah v0.1, pemanas v0.1, stub, **kontrak antarmuka v1.0** |
-| **M2** Walking Skeleton | 4 | Simulasi loop tertutup end-to-end + KPI pertama |
-| **M3** Model Detail | 5-7 | Rumah v1.0, pemanas v1.0 (storage radiator, heat pump) |
-| **M4** Integrasi dan Skenario | 8-9 | Model terintegrasi, matriks skenario, validasi V1-V7 |
-| **M5** Analisis dan Rekomendasi | 10-11 | Efisiensi harian dan tahunan, sensitivitas, draf laporan |
-| **M6** Finalisasi | 12 | Laporan, demo, rilis `v1.0`, uji reproduksi |
-
-Rincian, gate review, dan Gantt tersedia di [01-project-plan.md](electrification%20household%20heating/docs/01-project-plan.md).
+| **M1** Setup & Fondasi Model | 28 Des 2026 | Semua bisa jalankan Simscape, rumah v0.1, pemanas v0.1, **kontrak antarmuka v1.0 dibekukan** |
+| **M2** Model Detail & Walking Skeleton | 10 Jan 2027 | Model rumah detail + pemanas listrik (storage radiator / heat pump) jalan dengan stub & KPI |
+| **M3** Integrasi, Skenario & Validasi | 20 Jan 2027 | Model terintegrasi, simulasi harian & tahunan jalan, validasi tren selesai |
+| **M4** Analisis, Rekomendasi & Rilis | 30 Jan 2027 | Grafik efisiensi, rekomendasi (Individu/Industri/Pemerintah), laporan final, rilis `v1.0` |
 
 ### Status
 
-- [ ] M0 Kickoff dan Setup
-- [ ] M1 Fondasi Model
-- [ ] M2 Walking Skeleton
-- [ ] M3 Model Detail
-- [ ] M4 Integrasi dan Skenario
-- [ ] M5 Analisis dan Rekomendasi
-- [ ] M6 Finalisasi dan Rilis
+- [ ] M1 Setup & Fondasi Model (28 Des 2026)
+- [ ] M2 Model Detail & Walking Skeleton (10 Jan 2027)
+- [ ] M3 Integrasi, Skenario & Validasi (20 Jan 2027)
+- [ ] M4 Analisis, Rekomendasi & Rilis (30 Jan 2027)
 
 ## Cara kerja tim
 
+- **Pelacakan tugas terpusat di [GitHub Issues](https://github.com/SYARIEFANWAR/electrification-household-heating/issues).**
 - **Komunikasi asinkron dulu.** Update harian 1 pesan (sebelum 20.00 WIB), batas respons 24 jam, blocker dilaporkan hari itu juga.
-- **Sync mingguan 30 menit** untuk mengunci antarmuka, bukan mengerjakan tugas.
+- **Sync mingguan 30 menit** (Senin 19.00 WIB) untuk mengunci antarmuka, bukan mengerjakan tugas.
 - **Cross-review** di setiap milestone, oleh orang yang bukan pembuatnya.
 - **Antarmuka adalah kontrak.** Sinyal, satuan, tanda arah panas, dan sample time ada di [02-interface-contract.md](electrification%20household%20heating/docs/02-interface-contract.md). Perubahan hanya lewat issue *Interface change*.
 - **Modular.** Setiap model bisa jalan sendiri dengan stub, jadi tidak ada yang menunggu model lain selesai total.
@@ -81,33 +72,12 @@ Rincian, gate review, dan Gantt tersedia di [01-project-plan.md](electrification
 
 ```text
 main                 selalu bisa dijalankan, hanya lewat Pull Request
- ├─ house/<fitur>     Peran 1
- ├─ heater/<fitur>    Peran 2
- └─ integ/<fitur>     Peran 3
+ ├─ house/<fitur>     Peran 1 (@R41ZzZ)
+ ├─ heater/<fitur>    Peran 2 (@MadutttYa)
+ └─ integ/<fitur>     Peran 3 (@SYARIEFANWAR)
 ```
 
 Pull Request butuh 1 reviewer yang bukan penulis (template ada di `.github/`). Karena `.slx` berformat biner, jangan pernah mengedit file milik orang lain.
-
-## Memulai (PM, sekali saja)
-
-1. Buat repo kosong di GitHub, lalu push `README.md` dan folder `electrification household heating/` ini.
-2. Di *Settings → Branches*, proteksi `main` (wajib PR dan 1 review) bila tersedia.
-3. Undang kedua rekan. Jika ingin, isi `electrification household heating/.github/CODEOWNERS` dengan username mereka (opsional).
-4. Buat milestone dan issue awal secara otomatis:
-
-```bash
-gh auth login                      # sekali saja
-
-DRY_RUN=1 bash "electrification household heating/scripts/setup_github.sh"   # lihat dulu apa yang akan dibuat
-
-START_DATE=2026-12-14 bash "electrification household heating/scripts/setup_github.sh"
-```
-
-Opsional: tambahkan `ASSIGNEE_HOUSE=<username>` dan `ASSIGNEE_HEAT=<username>` sebelum menjalankan script agar issue otomatis ditugaskan.
-
-Skrip membuat 11 label, 7 milestone (M0-M6) dengan tenggat tiap Jumat, dan 43 issue awal lengkap dengan peran, prioritas (Must / Should / Could), dan Definition of Done. Aman dijalankan ulang: yang sudah ada dilewati. `START_DATE` adalah hari Senin minggu pertama.
-
-5. **Buka [06-official-task-mapping.md](electrification%20household%20heating/docs/06-official-task-mapping.md)** dan cocokkan rencana dengan daftar tugas resmi di halaman proyek MathWorks (Milestone 0).
 
 ## Struktur repositori
 
@@ -128,9 +98,9 @@ Skrip membuat 11 label, 7 milestone (M0-M6) dengan tenggat tiap Jumat, dan 43 is
     │   ├── images/              # gambar README (PNG) + sumber SVG di src/
     │   └── templates/           # update harian, sync mingguan, milestone review, cross-review
     ├── models/
-    │   ├── house_thermal/       # Peran 1
-    │   ├── heating_system/      # Peran 2
-    │   ├── integrated/          # Peran 3 (stub, model terintegrasi)
+    │   ├── house_thermal/       # Peran 1 (@R41ZzZ)
+    │   ├── heating_system/      # Peran 2 (@MadutttYa)
+    │   ├── integrated/          # Peran 3 (@SYARIEFANWAR)
     │   └── shared/              # pustaka dan parameter bersama
     ├── analysis/                # compute_kpis.m, skrip skenario dan grafik
     ├── data/                    # cuaca, tarif, data datasheet (dengan sumbernya)
@@ -153,7 +123,7 @@ Fungsi penghitungnya: [compute_kpis.m](electrification%20household%20heating/ana
 
 ## Hasil
 
-> Diisi di Milestone 5 dan 6. Gambar di bawah masih **placeholder**: ganti dengan screenshot asli (PNG, nama file sama) di `docs/images/`.
+> Diisi di M4 sebelum 30 Januari 2027. Gambar di bawah masih **placeholder**: ganti dengan screenshot asli (PNG, nama file sama) di `docs/images/`.
 
 | Model rumah (Simscape) | Model pemanas (Simscape) |
 |---|---|
