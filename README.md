@@ -170,5 +170,5 @@ Tentukan lisensi repo bersama tim. Catat sumber dan lisensi setiap data di `elec
 ## Tim
 
 **Project Manager dan Integrator:** Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR))  
-**Modeler Termal Rumah:** Muhammad Raiz Belyaa  
-**Modeler Sistem Pemanas:** Michael Aditya Patria Wijanarko
+**Modeler Termal Rumah:** Muhammad Raiz Belyaa ([@R41ZzZ](https://github.com/R41ZzZ))  
+**Modeler Sistem Pemanas:** Michael Aditya Patria Wijanarko ([@MadutttYa](https://github.com/MadutttYa))
