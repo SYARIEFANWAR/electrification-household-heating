@@ -1,10 +1,9 @@
-# Optional: add GitHub usernames to get automatic review requests, then remove the leading '#'
 # Owners by role:
-#   models/house_thermal/   -> Muhammad Raiz Belyaa
-#   models/heating_system/  -> Michael Aditya Patria Wijanarko
-#   models/integrated/, analysis/, docs/, scripts/ -> Syarief Choirul Anwar
-# /models/house_thermal/   @username-raiz
-# /models/heating_system/  @username-michael
-# /models/integrated/      @SYARIEFANWAR
-# /analysis/               @SYARIEFANWAR
-# /docs/                   @SYARIEFANWAR
+#   models/house_thermal/   -> Muhammad Raiz Belyaa (@R41ZzZ)
+#   models/heating_system/  -> Michael Aditya Patria Wijanarko (@MadutttYa)
+#   models/integrated/, analysis/, docs/, scripts/ -> Syarief Choirul Anwar (@SYARIEFANWAR)
+/models/house_thermal/   @R41ZzZ
+/models/heating_system/  @MadutttYa
+/models/integrated/      @SYARIEFANWAR
+/analysis/               @SYARIEFANWAR
+/docs/                   @SYARIEFANWAR
