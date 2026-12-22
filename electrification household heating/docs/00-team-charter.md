@@ -1,18 +1,18 @@
 # Team Charter (1 halaman)
 
-> Disepakati di kickoff tim, 14 Desember 2026. Perubahan dibahas di sync mingguan dan dicatat di `decision-log.md`.
+> Disepakati di kickoff tim, 14 Desember 2026, dan disesuaikan untuk target selesai **30 Januari 2027**. Perubahan dibahas di sync mingguan dan dicatat di `decision-log.md`.
 > Dokumen ini adalah kontrak kerja tim, bukan formalitas.
 
 ## 1. Tujuan bersama
-Membangun model Simscape rumah tinggal yang dipanaskan secara listrik, membandingkan teknologi pemanas listrik, dan menghasilkan rekomendasi untuk **individu, industri, dan pemerintah** sebelum ****5 Maret 2027****.
+Membangun model Simscape rumah tinggal yang dipanaskan secara listrik, membandingkan teknologi pemanas listrik, dan menghasilkan rekomendasi untuk **individu, industri, dan pemerintah** sebelum **30 Januari 2027**.
 
 ## 2. Peran dan kepemilikan
 
-| Peran | Nama | Catatan | Memiliki (owner) | Tidak boleh mengubah tanpa izin |
+| Peran | Nama | GitHub | Memiliki (owner) | Tidak boleh mengubah tanpa izin |
 |---|---|---|---|---|
-| 1. Modeler Termal Rumah | Muhammad Raiz Belyaa | | `models/house_thermal/` | folder lain |
-| 2. Modeler Sistem Pemanas | Michael Aditya Patria Wijanarko | | `models/heating_system/` | folder lain |
-| 3. Integrator, Analis, **Project Manager** | Syarief Choirul Anwar | PM | `models/integrated/`, `analysis/`, `docs/`, `scripts/` | model milik Peran 1 dan 2 |
+| 1. Modeler Termal Rumah | Muhammad Raiz Belyaa | [@R41ZzZ](https://github.com/R41ZzZ) | `models/house_thermal/` | folder lain |
+| 2. Modeler Sistem Pemanas | Michael Aditya Patria Wijanarko | [@MadutttYa](https://github.com/MadutttYa) | `models/heating_system/` | folder lain |
+| 3. Integrator, Analis, **Project Manager** | Syarief Choirul Anwar | [@SYARIEFANWAR](https://github.com/SYARIEFANWAR) | `models/integrated/`, `analysis/`, `docs/`, `scripts/` | model milik Peran 1 dan 2 |
 
 **Aturan emas:** satu file model Simulink (`.slx`) = satu pemilik. Karena `.slx` berformat biner dan tidak bisa di-merge otomatis, dua orang tidak boleh mengedit file yang sama.
 
@@ -23,9 +23,9 @@ Integrator **tidak membangun fisika dari nol**. Ia membuat *stub* (blok penggant
 | Kebutuhan | Alat |
 |---|---|
 | Model dan kode | GitHub (repo ini), MATLAB + Simulink + Simscape |
-| Tugas dan milestone | GitHub Issues + Milestones |
+| Tugas dan milestone | GitHub Issues (satu pintu, tidak dipisah ke tempat lain) |
 | Diskusi cepat | Grup WhatsApp tim (cepat), keputusan penting dicatat di GitHub Issues / `decision-log.md` |
-| Draf laporan | Google Docs (draf laporan, komentar bersama) |
+| Dokumentasi & draf laporan | Notion & Google Docs |
 | Pertemuan online | Google Meet |
 
 ## 4. Ritme komunikasi (asinkron lebih dulu)
@@ -54,7 +54,7 @@ Integrator **tidak membangun fisika dari nol**. Ia membuat *stub* (blok penggant
 - [ ] Mengikuti kontrak antarmuka
 
 ## 7. Jika jadwal mundur (aturan potong lingkup)
-Prioritas **Must / Should / Could** ada di label issue. Jika satu milestone mundur lebih dari 3 hari kerja, PM langsung memotong tugas *Could* lebih dulu, lalu *Should*. Tugas *Must* tidak dipotong tanpa persetujuan dosen atau pembimbing.
+Prioritas **Must / Should / Could** ada di label issue. Jika satu milestone mundur lebih dari 2 hari kerja, PM langsung memotong tugas *Could* lebih dulu, lalu *Should*. Tugas *Must* tidak dipotong tanpa persetujuan dosen atau pembimbing.
 
 ## 8. Persetujuan
 - [x] Muhammad Raiz Belyaa  - [x] Michael Aditya Patria Wijanarko  - [x] Syarief Choirul Anwar
