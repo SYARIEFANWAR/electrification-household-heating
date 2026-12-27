@@ -1,23 +1,23 @@
-# Milestone Review (gate)
+# Milestone Review (Gate)
 
-**Milestone:** M_  **Tanggal:** [ ]  **Pemimpin:** PM
+**Milestone:** M_  **Date:** [ ]  **Lead:** PM
 
-## Checklist exit criteria
-- [ ] Semua issue Must dalam milestone selesai (Definition of Done terpenuhi)
-- [ ] Cross-review dilakukan
-- [ ] Hasil bisa dijalankan dari clone baru
-- [ ] Dokumen terkait diperbarui (kontrak, decision log, risk register)
+## Exit Criteria Checklist
+- [ ] All *Must* issues in the milestone are complete (Definition of Done met)
+- [ ] Cross-review completed
+- [ ] Results run cleanly from a fresh clone
+- [ ] Related docs updated (interface contract, decision log, risk register)
 
-## Hasil
-| Peran | Yang diserahkan | Status |
+## Deliverables
+| Role | Submitted | Status |
 |---|---|---|
-| Rumah | | |
-| Pemanas | | |
+| House | | |
+| Heater | | |
 | Integrator | | |
 
-## Keputusan gate
-- [ ] **Lanjut**  - [ ] **Lanjut dengan syarat:** ...  - [ ] **Tahan:** ...
+## Gate Decision
+- [ ] **Go**  - [ ] **Conditional Go:** ...  - [ ] **Hold:** ...
 
-## Dampak jadwal
-Tugas yang dipotong atau digeser: ...
-Risiko baru: ...
+## Schedule Impact
+Tasks cut or shifted: ...
+New risks: ...

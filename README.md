@@ -1,144 +1,144 @@
 # Electrification of Household Heating (Simscape)
 
-Pemodelan dan simulasi **rumah tinggal yang dipanaskan secara listrik** di MATLAB / Simulink / Simscape: model termal rumah, model sistem pemanas listrik (mis. storage radiator dan heat pump), analisis efisiensi harian dan tahunan, serta rekomendasi untuk **individu, industri, dan pemerintah**.
+Modeling and simulation of an **electrically heated residential house** in MATLAB / Simulink / Simscape: household thermal model, electric heating system models (e.g., storage radiator and heat pump), daily and annual efficiency analysis, and data-driven recommendations for **individuals, industry, and government**.
 
-Proyek ini mengacu pada proyek **Electrification of Household Heating** di [MATLAB and Simulink Challenge Project Hub](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Electrification%20of%20Household%20Heating).
+This project is based on the **Electrification of Household Heating** challenge in the [MATLAB and Simulink Challenge Project Hub](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Electrification%20of%20Household%20Heating).
 
-![Gambaran sistem: rumah, kehilangan panas, pemanas listrik, dan jaringan listrik](electrification%20household%20heating/docs/images/hero-concept.png)
+![System overview: house, heat loss, electric heater, and power grid](electrification%20household%20heating/docs/images/hero-concept.png)
 
-*Ilustrasi konsep, bukan hasil simulasi.*
+*Conceptual illustration, not simulation output.*
 
-**Project Manager:** Syarief Choirul Anwar · **Target Selesai:** 30 Januari 2027
+**Project Manager:** Syarief Choirul Anwar · **Target Completion:** January 30, 2027
 
 ---
 
-## Apa yang kami modelkan
+## What We Model
 
-Rumah kehilangan panas lewat dinding, jendela, atap, dan infiltrasi udara, dan mendapat panas dari pemanas, matahari, serta aktivitas penghuni. Pertanyaan kami: **teknologi pemanas listrik mana yang paling efisien, dan seberapa baik rumah menahan panasnya?**
+A house loses heat through walls, windows, roof, and air infiltration, and gains heat from the heating system, solar radiation, and occupant activity. Our core question: **which electric heating technology is most efficient, and how well does the building retain heat?**
 
-### Rumah sebagai rangkaian listrik
+### House as an Electrical Network
 
-Rumah disederhanakan menjadi jaringan RC: suhu = tegangan, aliran panas = arus, massa termal = kapasitor.
+The house is represented as a thermal RC network: temperature = voltage, heat flow = current, thermal mass = capacitance.
 
-![Jaringan RC model termal rumah](electrification%20household%20heating/docs/images/house-rc-network.png)
+![Thermal RC network of the house model](electrification%20household%20heating/docs/images/house-rc-network.png)
 
-### Tiga teknologi pemanas
+### Three Heating Technologies
 
-![Perbandingan resistif, storage radiator, dan heat pump](electrification%20household%20heating/docs/images/heater-technologies.png)
+![Comparison of resistive heater, storage radiator, and heat pump](electrification%20household%20heating/docs/images/heater-technologies.png)
 
-### Arsitektur model
+### Model Architecture
 
-![Arsitektur model dan pemilik tiap bagian](electrification%20household%20heating/docs/images/architecture.png)
+![Model architecture and ownership per role](electrification%20household%20heating/docs/images/architecture.png)
 
-*Semua gambar di bagian ini adalah ilustrasi konsep. Sumber SVG tersedia di [docs/images/src/](electrification%20household%20heating/docs/images/src/).*
+*All figures in this section are conceptual illustrations. SVG sources are available in [docs/images/src/](electrification%20household%20heating/docs/images/src/).*
 
-## Tim dan peran
+## Team and Roles
 
-| Peran | Nama | Fokus | Deliverable |
+| Role | Name | Focus | Deliverable |
 |---|---|---|---|
-| 1. Modeler Termal Rumah | Muhammad Raiz Belyaa ([@R41ZzZ](https://github.com/R41ZzZ)) | Fisika bangunan di Simscape: konduksi, konveksi, radiasi, inersia | Model rumah yang stabil (`models/house_thermal/`) |
-| 2. Modeler Sistem Pemanas | Michael Aditya Patria Wijanarko ([@MadutttYa](https://github.com/MadutttYa)) | Teknologi pemanas listrik, COP, konsumsi | Blok pemanas + perhitungan COP (`models/heating_system/`) |
-| 3. Integrator, Analis, **PM** | Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR)) | Integrasi, validasi, analisis data, rekomendasi, jadwal | Model terintegrasi, grafik efisiensi, rekomendasi (`models/integrated/`, `analysis/`, `docs/`) |
+| 1. House Thermal Modeler | Muhammad Raiz Belyaa ([@R41ZzZ](https://github.com/R41ZzZ)) | Building physics in Simscape: conduction, convection, radiation, thermal inertia | Stable house model (`models/house_thermal/`) |
+| 2. Heating System Modeler | Michael Aditya Patria Wijanarko ([@MadutttYa](https://github.com/MadutttYa)) | Electric heating technology, COP, power consumption | Heater block + COP calculation (`models/heating_system/`) |
+| 3. Integrator, Analyst, **PM** | Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR)) | Integration, validation, data analysis, recommendations, schedule | Integrated model, efficiency plots, recommendations (`models/integrated/`, `analysis/`, `docs/`) |
 
-Kepemilikan file: **satu file `.slx` = satu pemilik.** Detail aturan ada di [00-team-charter.md](electrification%20household%20heating/docs/00-team-charter.md).
+File ownership: **one `.slx` file = one owner.** Full rules are in [00-team-charter.md](electrification%20household%20heating/docs/00-team-charter.md).
 
-## Peta jalan (23 Des 2026 – 30 Jan 2027)
+## Roadmap (Dec 23, 2026 – Jan 30, 2027)
 
-| Milestone | Tenggat | Hasil utama |
+| Milestone | Due Date | Key Deliverables |
 |---|:---:|---|
-| **M1** Setup & Fondasi Model | 28 Des 2026 | Semua bisa jalankan Simscape, rumah v0.1, pemanas v0.1, **kontrak antarmuka v1.0 dibekukan** |
-| **M2** Model Detail & Walking Skeleton | 10 Jan 2027 | Model rumah detail + pemanas listrik (storage radiator / heat pump) jalan dengan stub & KPI |
-| **M3** Integrasi, Skenario & Validasi | 20 Jan 2027 | Model terintegrasi, simulasi harian & tahunan jalan, validasi tren selesai |
-| **M4** Analisis, Rekomendasi & Rilis | 30 Jan 2027 | Grafik efisiensi, rekomendasi (Individu/Industri/Pemerintah), laporan final, rilis `v1.0` |
+| **M1** Setup & Model Foundations | Dec 28, 2026 | Simscape verified for all members, house v0.1, heater v0.1, **interface contract v1.0 frozen** |
+| **M2** Detailed Models & Walking Skeleton | Jan 10, 2027 | Detailed house + electric heater (heat pump / storage radiator) running with stubs & KPIs |
+| **M3** Integration, Scenarios & Validation | Jan 20, 2027 | Integrated model, daily & annual simulations running, trend validation V1–V7 complete |
+| **M4** Analysis, Recommendations & Release | Jan 30, 2027 | Efficiency plots, recommendations (Individual/Industry/Government), final report, release `v1.0` |
 
 ### Status
 
-- [ ] M1 Setup & Fondasi Model (28 Des 2026)
-- [ ] M2 Model Detail & Walking Skeleton (10 Jan 2027)
-- [ ] M3 Integrasi, Skenario & Validasi (20 Jan 2027)
-- [ ] M4 Analisis, Rekomendasi & Rilis (30 Jan 2027)
+- [ ] M1 Setup & Model Foundations (Dec 28, 2026)
+- [ ] M2 Detailed Models & Walking Skeleton (Jan 10, 2027)
+- [ ] M3 Integration, Scenarios & Validation (Jan 20, 2027)
+- [ ] M4 Analysis, Recommendations & Release (Jan 30, 2027)
 
-## Cara kerja tim
+## Team Workflow
 
-- **Pelacakan tugas terpusat di [GitHub Issues](https://github.com/SYARIEFANWAR/electrification-household-heating/issues).**
-- **Komunikasi asinkron dulu.** Update harian 1 pesan (sebelum 20.00 WIB), batas respons 24 jam, blocker dilaporkan hari itu juga.
-- **Sync mingguan 30 menit** (Senin 19.00 WIB) untuk mengunci antarmuka, bukan mengerjakan tugas.
-- **Cross-review** di setiap milestone, oleh orang yang bukan pembuatnya.
-- **Antarmuka adalah kontrak.** Sinyal, satuan, tanda arah panas, dan sample time ada di [02-interface-contract.md](electrification%20household%20heating/docs/02-interface-contract.md). Perubahan hanya lewat issue *Interface change*.
-- **Modular.** Setiap model bisa jalan sendiri dengan stub, jadi tidak ada yang menunggu model lain selesai total.
-- **Validasi tren dan relatif**, bukan pencocokan absolut ([03-validation-plan.md](electrification%20household%20heating/docs/03-validation-plan.md)).
+- **Task tracking is centralized in [GitHub Issues](https://github.com/SYARIEFANWAR/electrification-household-heating/issues).**
+- **Async-first communication.** Daily 1-message update (before 20:00 WIB), 24-hour response SLA, blockers reported the same day.
+- **Weekly 30-minute sync** (Monday 19:00 WIB) to lock interfaces, not to do implementation work.
+- **Cross-review** at every milestone, performed by someone other than the author.
+- **Interfaces are contracts.** Signals, units, heat-flow sign conventions, and solver settings are defined in [02-interface-contract.md](electrification%20household%20heating/docs/02-interface-contract.md). Changes require an *Interface change* issue.
+- **Modular design.** Each model runs standalone with stubs so no one is blocked waiting for another model to finish.
+- **Trend and relative validation**, not absolute matching against real metered house data ([03-validation-plan.md](electrification%20household%20heating/docs/03-validation-plan.md)).
 
-### Alur Git
+### Git Workflow
 
 ```text
-main                 selalu bisa dijalankan, hanya lewat Pull Request
- ├─ house/<fitur>     Peran 1 (@R41ZzZ)
- ├─ heater/<fitur>    Peran 2 (@MadutttYa)
- └─ integ/<fitur>     Peran 3 (@SYARIEFANWAR)
+main                 always runnable, updated only via Pull Request
+ ├─ house/<feature>   Role 1 (@R41ZzZ)
+ ├─ heater/<feature>  Role 2 (@MadutttYa)
+ └─ integ/<feature>   Role 3 (@SYARIEFANWAR)
 ```
 
-Pull Request butuh 1 reviewer yang bukan penulis (template ada di `.github/`). Karena `.slx` berformat biner, jangan pernah mengedit file milik orang lain.
+Pull Requests require 1 reviewer who is not the author (template in `.github/`). Because `.slx` files are binary, never edit another owner's `.slx` file.
 
-## Struktur repositori
+## Repository Structure
 
 ```text
 .
 ├── README.md
 └── electrification household heating/
-    ├── .github/                 # template issue dan PR, CODEOWNERS
+    ├── .github/                 # issue & PR templates, CODEOWNERS
     ├── docs/
-    │   ├── 00-team-charter.md   # kontrak tim 1 halaman
-    │   ├── 01-project-plan.md   # milestone, gate, Gantt
+    │   ├── 00-team-charter.md   # 1-page team charter
+    │   ├── 01-project-plan.md   # milestones, gates, Gantt
     │   ├── 02-interface-contract.md
     │   ├── 03-validation-plan.md
     │   ├── 04-risk-register.md
     │   ├── 05-recommendations-outline.md
     │   ├── 06-official-task-mapping.md
     │   ├── decision-log.md
-    │   ├── images/              # gambar README (PNG) + sumber SVG di src/
-    │   └── templates/           # update harian, sync mingguan, milestone review, cross-review
+    │   ├── images/              # README figures (PNG) + SVG sources in src/
+    │   └── templates/           # daily update, weekly sync, milestone review, cross-review
     ├── models/
-    │   ├── house_thermal/       # Peran 1 (@R41ZzZ)
-    │   ├── heating_system/      # Peran 2 (@MadutttYa)
-    │   ├── integrated/          # Peran 3 (@SYARIEFANWAR)
-    │   └── shared/              # pustaka dan parameter bersama
-    ├── analysis/                # compute_kpis.m, skrip skenario dan grafik
-    ├── data/                    # cuaca, tarif, data datasheet (dengan sumbernya)
-    ├── results/                 # hasil simulasi, validasi, grafik
-    ├── reports/                 # laporan dan presentasi
+    │   ├── house_thermal/       # Role 1 (@R41ZzZ)
+    │   ├── heating_system/      # Role 2 (@MadutttYa)
+    │   ├── integrated/          # Role 3 (@SYARIEFANWAR)
+    │   └── shared/              # shared libraries and parameters
+    ├── analysis/                # compute_kpis.m, scenario & plotting scripts
+    ├── data/                    # weather, tariffs, datasheet extracts (with sources)
+    ├── results/                 # simulation outputs, validation, figures
+    ├── reports/                 # final report and presentation
     └── scripts/                 # setup_github.sh, seed_issues.tsv
 ```
 
-## KPI yang dilaporkan
+## Reported KPIs
 
-| KPI | Definisi |
+| KPI | Definition |
 |---|---|
-| Energi listrik | `∫ P_elec dt` dalam kWh |
-| COP periode | Panas yang diberikan / energi listrik |
-| Beban puncak | `max(P_elec)` dalam kW |
-| Ketidaknyamanan | Derajat-jam di bawah (setpoint − band) |
-| Waktu nyaman | Persen waktu dengan `|T_in − T_set| ≤ band` |
+| Electrical energy | `∫ P_elec dt` in kWh |
+| Period COP | Heat delivered / electrical energy |
+| Peak load | `max(P_elec)` in kW |
+| Discomfort | Degree-hours below (setpoint − band) |
+| Comfort time | Percentage of time with `|T_in − T_set| ≤ band` |
 
-Fungsi penghitungnya: [compute_kpis.m](electrification%20household%20heating/analysis/compute_kpis.m).
+Calculation function: [compute_kpis.m](electrification%20household%20heating/analysis/compute_kpis.m).
 
-## Hasil
+## Results
 
-> Diisi di M4 sebelum 30 Januari 2027. Gambar di bawah masih **placeholder**: ganti dengan screenshot asli (PNG, nama file sama) di `docs/images/`.
+> To be populated in M4 before January 30, 2027. The images below are **placeholders**: replace them with actual screenshots/plots (PNG, same filenames) in `docs/images/`.
 
-| Model rumah (Simscape) | Model pemanas (Simscape) |
+| House model (Simscape) | Heater model (Simscape) |
 |---|---|
-| ![Model rumah](electrification%20household%20heating/docs/images/simscape-house-model.png) | ![Model pemanas](electrification%20household%20heating/docs/images/simscape-heater-model.png) |
+| ![House model](electrification%20household%20heating/docs/images/simscape-house-model.png) | ![Heater model](electrification%20household%20heating/docs/images/simscape-heater-model.png) |
 
-| Suhu dalam ruangan vs setpoint | Energi dan COP per teknologi |
+| Indoor temperature vs setpoint | Energy and COP by technology |
 |---|---|
-| ![Hasil suhu](electrification%20household%20heating/docs/images/sim-result-temperature.png) | ![Hasil efisiensi](electrification%20household%20heating/docs/images/sim-result-efficiency.png) |
+| ![Temperature results](electrification%20household%20heating/docs/images/sim-result-temperature.png) | ![Efficiency results](electrification%20household%20heating/docs/images/sim-result-efficiency.png) |
 
-## Lisensi dan data
+## License and Data
 
-Tentukan lisensi repo bersama tim. Catat sumber dan lisensi setiap data di `electrification household heating/data/README.md`.
+Decide the repository license with the team. Record the source and license of every dataset in `electrification household heating/data/README.md`.
 
-## Tim
+## Team
 
-**Project Manager dan Integrator:** Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR))  
-**Modeler Termal Rumah:** Muhammad Raiz Belyaa ([@R41ZzZ](https://github.com/R41ZzZ))  
-**Modeler Sistem Pemanas:** Michael Aditya Patria Wijanarko ([@MadutttYa](https://github.com/MadutttYa))
+**Project Manager and Integrator:** Syarief Choirul Anwar ([@SYARIEFANWAR](https://github.com/SYARIEFANWAR))  
+**House Thermal Modeler:** Muhammad Raiz Belyaa ([@R41ZzZ](https://github.com/R41ZzZ))  
+**Heating System Modeler:** Michael Aditya Patria Wijanarko ([@MadutttYa](https://github.com/MadutttYa))

@@ -1,22 +1,22 @@
-# Checklist Cross-Review (reviewer bukan pembuat)
+# Cross-Review Checklist (Reviewer Must NOT Be the Author)
 
-**Yang di-review:** [file / PR]  **Reviewer:** [ ]  **Batas waktu:** 48 jam
+**Reviewed item:** [file / PR]  **Reviewer:** [ ]  **Turnaround:** 48 hours
 
-## Fisika dan satuan
-- [ ] Satuan konsisten dengan kontrak (SI, suhu °C di antarmuka)
-- [ ] Tanda arah panas benar (positif = masuk ruangan)
-- [ ] Tidak ada panas yang muncul dari ketiadaan (cek kasar neraca energi)
-- [ ] Parameter masuk akal (nilai U, C, COP berada pada rentang realistis)
+## Physics and Units
+- [ ] Units match the interface contract (SI, °C at interfaces)
+- [ ] Heat-flow sign convention is correct (positive = entering room)
+- [ ] No energy appears from nowhere (rough energy balance check passes)
+- [ ] Parameters are realistic (U-values, `C`, COP within expected ranges)
 
-## Teknis
-- [ ] Model berjalan dari sesi MATLAB baru
-- [ ] Parameter yang wajib terbuka ada di mask
-- [ ] Sinyal yang dilog bernama persis seperti kontrak
-- [ ] Solver stabil, tidak ada peringatan algebraic loop yang mencurigakan
+## Technical
+- [ ] Model runs from a fresh MATLAB session
+- [ ] Required exposed parameters are in the block mask
+- [ ] Logged signals match contract names verbatim
+- [ ] Solver is stable, no suspicious algebraic loop warnings
 
-## Dokumentasi
-- [ ] Asumsi tertulis (README folder atau decision log)
-- [ ] Ada grafik atau angka hasil
+## Documentation
+- [ ] Assumptions documented (folder README or decision log)
+- [ ] Result plot or summary numbers attached
 
-## Catatan reviewer
+## Reviewer Notes
 - 

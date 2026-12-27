@@ -1,11 +1,11 @@
-# Kerangka Rekomendasi
+# Recommendations Outline
 
-Kolom *Draf rekomendasi* kini berisi **hipotesis awal** tim. Di Milestone 5 setiap hipotesis dikonfirmasi, direvisi, atau dibuang berdasarkan **hasil simulasi**, bukan opini. Setiap rekomendasi harus menunjuk ke satu grafik atau angka di `results/`.
+The *Draft Recommendation* column currently holds the team's **initial hypotheses**. In M4, each hypothesis is confirmed, revised, or rejected based on **simulation results**, not opinion. Every recommendation must cite a specific plot or figure in `results/`.
 
-| Audiens | Pertanyaan yang dijawab | Bukti dari simulasi | Draf rekomendasi |
+| Audience | Questions Answered | Evidence from Simulation | Draft Recommendation |
 |---|---|---|---|
-| **Individu / rumah tangga** | Pemanas listrik mana yang paling hemat untuk tipe rumah ini? Apa dampak insulasi dan setpoint? | KPI energi, COP harian, sensitivitas insulasi | **Hipotesis, belum terbukti:** heat pump memberi konsumsi listrik terendah pada cuaca ringan, keunggulannya mengecil saat suhu luar sangat rendah; insulasi yang lebih baik menurunkan energi pada semua teknologi. |
-| **Industri** (produsen pemanas, pengembang) | Di mana efisiensi hilang? Apa yang perlu ditingkatkan dari sisi produk? | COP vs suhu luar, perilaku beban puncak | **Hipotesis, belum terbukti:** COP heat pump turun saat suhu luar turun, sehingga peluang produk ada pada kinerja suhu rendah dan kontrol yang menghindari siklus on-off. |
-| **Pemerintah** | Kebijakan apa yang paling efektif (standar insulasi, insentif, tarif)? | Konsumsi puncak, perbandingan skenario | **Hipotesis, belum terbukti:** standar insulasi dan tarif waktu-penggunaan (off-peak) menurunkan beban puncak, terutama untuk storage radiator. |
+| **Individuals / Households** | Which electric heater is most cost/energy efficient for this house type? What is the impact of insulation and setpoint? | Energy KPIs, daily COP, insulation sensitivity | **Hypothesis (unverified):** heat pumps yield the lowest electricity consumption in mild weather, with reduced advantage at very low outdoor temperatures; better insulation lowers energy demand across all technologies. |
+| **Industry** (heater manufacturers, developers) | Where is efficiency lost? What product improvements matter most? | COP vs outdoor temperature, peak load behavior | **Hypothesis (unverified):** heat pump COP drops as outdoor temperature falls, so product R&D should target low-temperature performance and controls that avoid frequent on-off cycling. |
+| **Government** | Which policies are most effective (insulation standards, incentives, tariffs)? | Peak consumption, scenario comparison | **Hypothesis (unverified):** building insulation standards and time-of-use (off-peak) tariffs reduce peak grid load, especially for storage radiators. |
 
-Aturan penulisan: satu rekomendasi = satu klaim + satu bukti + satu batasan ("berlaku untuk rumah tipe ... pada cuaca ...").
+Writing rule: one recommendation = one claim + one piece of evidence + one boundary condition ("applies to house type ... under weather profile ...").

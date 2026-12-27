@@ -1,15 +1,15 @@
 # Risk Register
 
-Skala: Kemungkinan (K) dan Dampak (D) = Rendah / Sedang / Tinggi. Tinjau di setiap sync mingguan.
+Scale: Likelihood (L) and Impact (I) = Low / Medium / High. Reviewed at every weekly sync.
 
-| # | Risiko | K | D | Pencegahan | Jika terjadi | Pemilik |
+| # | Risk | L | I | Mitigation | Contingency | Owner |
 |---|---|---|---|---|---|---|
-| R1 | Integrasi gagal karena beda satuan, tanda panas, atau solver | T | T | Kontrak antarmuka dibekukan di M1, "walking skeleton" di M2, `check_interface.m` | Interface-change issue, sesi debug 1 jam bertiga | PM |
-| R2 | Model rumah atau pemanas terlambat | S | T | Modular: tiap model bisa jalan sendiri dengan stub; versi sederhana dulu (v0.1) | Potong lingkup *Could*, pakai versi sederhana untuk integrasi | PM |
-| R3 | Solver tidak stabil atau simulasi tahunan sangat lambat | S | S | Tetapkan `MaxStep`, uji hari tunggal dulu, pertimbangkan jalankan per musim | Sederhanakan model atau gunakan profil mingguan representatif | PM + Peran 1 |
-| R4 | Konflik file `.slx` | S | S | Satu file = satu pemilik, kerja di branch, PR | Ambil versi salah satu, ulang pekerjaan yang lain dari catatan | Semua |
-| R5 | Lisensi MATLAB atau toolbox Simscape tidak tersedia untuk salah satu anggota | S | T | Cek `ver` di minggu 1, siapkan MATLAB Online atau lisensi kampus | Pindahkan tugas yang butuh toolbox ke anggota yang punya akses | PM |
-| R6 | Validasi memakan waktu tanpa batas | S | S | Validasi hanya tren dan relatif (lihat plan validasi) | Hentikan pada kriteria lulus yang sudah disepakati | PM |
-| R7 | Anggota tidak responsif atau sibuk ujian | S | T | Aturan respons 24 jam, update harian, jadwal ujian dicatat di minggu 1 | Redistribusi tugas *Should/Could*, bicara dengan pembimbing | PM |
-| R8 | Beban PM + Integrator terlalu berat | S | S | Integrator tidak membangun fisika dari nol, tugas dipecah kecil | Delegasikan sebagian analisis ke rekan setelah M4 | PM |
-| R9 | Data cuaca tidak tersedia atau berformat sulit | S | S | Putuskan sumber data di M0, siapkan profil sintetis sebagai cadangan | Pakai profil sinusoidal sintetis dan nyatakan asumsinya | PM |
+| R1 | Integration fails due to unit, sign, or solver mismatch | H | H | Freeze interface contract in M1, walking skeleton in M2, `check_interface.m` | Interface-change issue, 1-hour 3-way debug session | PM |
+| R2 | House or heater model delayed | M | H | Modular design: each model runs standalone with stubs; start with v0.1 | Cut *Could* scope, use simpler model for integration | PM |
+| R3 | Unstable solver or slow annual simulation | M | M | Set `MaxStep`, test single day first, consider seasonal runs | Simplify model or use representative weekly profiles | PM + Role 1 |
+| R4 | `.slx` binary merge conflicts | M | M | One file = one owner, branch workflow, PR reviews | Keep one version, re-apply other changes from notes | All |
+| R5 | MATLAB license or Simscape toolbox missing for a member | M | H | Check `ver` in week 1, prepare MATLAB Online or campus license | Reassign toolbox-dependent tasks to members with access | PM |
+| R6 | Validation takes unbounded time | M | M | Trend and relative validation only (see `03-validation-plan.md`) | Stop once agreed pass criteria are met | PM |
+| R7 | Member unresponsive or busy with exams | M | H | 24h response SLA, daily updates, exam dates logged in week 1 | Redistribute *Should/Could* tasks, escalate to advisor | PM |
+| R8 | PM + Integrator workload too heavy | M | M | Integrator does not build physics from scratch; split analysis in M4 | Delegate building/heater write-ups to Role 1 & Role 2 | PM |
+| R9 | Weather data unavailable or hard to parse | M | M | Decide source in M1, prepare synthetic sinusoidal fallback | Use synthetic sinusoidal profile and document assumptions | PM |

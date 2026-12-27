@@ -1,20 +1,20 @@
-# Sync Mingguan (30 menit, online)
+# Weekly Sync (30 min, online)
 
-**Tanggal:** [ ]  **Notulen:** [bergilir]
-Tujuan: **mengunci antarmuka dan menyingkirkan blocker**, bukan mengerjakan tugas.
+**Date:** [ ]  **Note-taker:** [rotating]
+Goal: **lock interfaces and clear blockers**, not do implementation work.
 
-| Menit | Agenda |
+| Minutes | Agenda |
 |---|---|
-| 0-5 | Status milestone saat ini (PM menunjukkan board) |
-| 5-15 | Antarmuka: sinyal, satuan, arah panas, solver. Ada perubahan? (issue *Interface change*) |
-| 15-22 | Blocker dan risiko (`docs/04-risk-register.md`) |
-| 22-27 | Rencana minggu depan: siapa mengerjakan apa, target hasil konkret |
-| 27-30 | Rangkuman keputusan dan aksi |
+| 0–5 | Current milestone status (PM shares GitHub Issues board) |
+| 5–15 | Interfaces: signals, units, heat-flow sign, solver. Any changes? (*Interface change* issue) |
+| 15–22 | Blockers and risks (`docs/04-risk-register.md`) |
+| 22–27 | Next week's plan: who owns what, concrete deliverables |
+| 27–30 | Summary of decisions and action items |
 
-## Keputusan
+## Decisions
 - 
 
-## Aksi
-| Aksi | Pemilik | Tenggat |
+## Action Items
+| Action | Owner | Due Date |
 |---|---|---|
 | | | |

@@ -1,15 +1,15 @@
 # Validation Plan
 
-Validasi dilakukan pada **tingkat tren dan perbandingan relatif**, bukan pencocokan absolut dengan data rumah nyata (yang sulit diakses). Contoh klaim yang valid: "pada profil cuaca X, pemanas A memakai energi lebih sedikit daripada B." Klaim absolut seperti "rumah ini memakai 4.213 kWh/tahun" tidak dibuat.
+Validation is performed at the **trend and relative comparison level**, not absolute matching against real metered house data (which is difficult to obtain). Valid claims look like: "under weather profile X, heater A consumes less energy than heater B." Absolute claims such as "this house uses 4,213 kWh/year" are not made.
 
-| ID | Uji | Cara | Kriteria lulus | Pemilik |
+| ID | Test | Method | Pass Criterion | Owner |
 |---|---|---|---|---|
-| V1 | Kekekalan energi | Bandingkan energi masuk (`∫Q_heat + Q_solar + Q_int`) dengan perubahan energi tersimpan + `∫Q_loss` | Selisih < 1 % | Integrator |
-| V2 | Keadaan tunak | Beri `Q_heat` konstan, `T_amb` konstan, tunggu stabil | `T_in ≈ T_amb + Q/UA` (hitung tangan), galat < 2 % | Peran 1 |
-| V3 | Konstanta waktu | Beri langkah (step) pada `T_amb` atau `Q_heat` | `τ ≈ C/UA` dari hitung tangan, galat < 10 % | Peran 1 |
-| V4 | Pemanas resistif | Jalankan pemanas resistif | `P_elec = Q_heat` (COP = 1) di semua waktu | Peran 2 |
-| V5 | Kurva COP heat pump | Sapuan `T_amb` | COP turun saat suhu luar turun, mengikuti kurva datasheet atau literatur yang dirujuk | Peran 2 |
-| V6 | Arah sensitivitas | Naikkan insulasi, turunkan setpoint | Energi turun, arah sesuai logika fisika | Integrator |
-| V7 | Reproduksibilitas | Clone baru repo, jalankan skrip utama | Angka laporan identik dengan yang dilaporkan | Semua |
+| V1 | Energy conservation | Compare energy input (`∫(Q_heat + Q_solar + Q_int) dt`) against change in stored energy + `∫Q_loss dt` | Discrepancy < 1% | Integrator |
+| V2 | Steady state | Apply constant `Q_heat` and constant `T_amb`, wait for steady state | `T_in ≈ T_amb + Q/UA` (hand calculation), error < 2% | Role 1 |
+| V3 | Time constant | Apply a step change in `T_amb` or `Q_heat` | `τ ≈ C/UA` from hand calculation, error < 10% | Role 1 |
+| V4 | Resistive heater | Run resistive heater | `P_elec = Q_heat` (COP = 1) at all times | Role 2 |
+| V5 | Heat pump COP curve | Sweep `T_amb` | COP decreases as outdoor temperature drops, matching referenced datasheet/literature | Role 2 |
+| V6 | Sensitivity direction | Increase insulation, lower setpoint | Energy consumption decreases, consistent with physics | Integrator |
+| V7 | Reproducibility | Fresh clone of repo, run main script | Reported numbers match the report identically | All |
 
-Hasil setiap uji dicatat di `results/validation/` (grafik + 3 baris kesimpulan).
+Results for each test are recorded in `results/validation/` (plot + 3-line summary).

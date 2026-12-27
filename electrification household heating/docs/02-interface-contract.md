@@ -1,71 +1,71 @@
-# Interface Contract (antarmuka antar model)
+# Interface Contract (Model-to-Model Interfaces)
 
-**Versi:** v0.1 (disepakati di kickoff sebagai dasar kerja), dibekukan menjadi **v1.0 di akhir Milestone 1**.
-**Pemilik dokumen:** Integrator. **Perubahan:** hanya lewat issue *Interface change* + persetujuan ketiganya.
+**Version:** v0.1 (agreed at kickoff as baseline), frozen as **v1.0 at the end of Milestone 1**.
+**Document owner:** Integrator. **Changes:** only via an *Interface change* issue approved by all three members.
 
-Nilai di bawah adalah kesepakatan awal tim. Boleh disempurnakan di sync minggu 1-3 lewat issue *Interface change*, lalu dibekukan.
+The values below are the team's baseline agreement. They may be refined in M1 via an *Interface change* issue before freezing.
 
-## 1. Konvensi umum
+## 1. General Conventions
 
-| Hal | Aturan |
+| Item | Rule |
 |---|---|
-| Satuan | SI. Suhu di antarmuka dalam **°C**, daya **W**, energi pelaporan **kWh** |
-| Waktu simulasi | detik, mulai dari 0 pada 00:00 hari pertama |
-| Tanda aliran panas | **Positif = panas masuk ke ruangan** (heater memanaskan). Kehilangan panas diberi nama `Q_loss` dan dilaporkan positif |
-| Tanda daya listrik | `P_elec` ≥ 0 (konsumsi) |
-| Solver | Simscape: variable-step (mis. `ode23t`), `MaxStep` ≤ 60 s. Satu pilihan solver untuk model terintegrasi, diputuskan Integrator |
-| Format log | `timeseries` dengan nama sinyal persis seperti tabel. Disimpan lewat Simulation Data Inspector atau `out.logsout` |
+| Units | SI. Interface temperatures in **°C**, power in **W**, reported energy in **kWh** |
+| Simulation time | seconds, starting at 0 for 00:00 on day 1 |
+| Heat-flow sign | **Positive = heat entering the room** (heater warming the space). Heat loss is named `Q_loss` and reported positive |
+| Electrical power sign | `P_elec` ≥ 0 (consumption) |
+| Solver | Simscape: variable-step (e.g. `ode23t`), `MaxStep` ≤ 60 s. One solver chosen for the integrated model, decided by Integrator |
+| Logging format | `timeseries` with exact signal names from the tables below, logged via Simulation Data Inspector or `out.logsout` |
 
-## 2. Koneksi fisik (Simscape)
+## 2. Physical Connection (Simscape)
 
-| Koneksi | Dari | Ke | Catatan |
+| Connection | From | To | Notes |
 |---|---|---|---|
-| `HeatIn` (Thermal conserving port) | Sistem pemanas | Node udara ruangan di model rumah | Satu-satunya jalur panas dari pemanas ke rumah |
+| `HeatIn` (Thermal conserving port) | Heating system | Room air node in house model | Single thermal port for heat delivered from heater to house |
 
-## 3. Sinyal
+## 3. Signals
 
-### Model rumah (Peran 1)
+### House Model (Role 1 — `@R41ZzZ`)
 
-| Nama | Arah | Satuan | Keterangan |
+| Name | Direction | Unit | Description |
 |---|---|---|---|
-| `T_amb` | masuk | °C | Suhu luar dari profil cuaca (disediakan Integrator) |
-| `Q_solar` | masuk | W | Perolehan panas matahari (0 jika belum dimodelkan) |
-| `Q_int` | masuk | W | Perolehan panas internal: orang, alat (0 jika belum) |
-| `T_in` | **keluar** | °C | Suhu udara ruangan |
-| `T_mass` | keluar | °C | Suhu massa termal (opsional) |
-| `Q_loss` | keluar | W | Total panas yang hilang ke luar |
+| `T_amb` | in | °C | Outdoor ambient temperature from weather profile (provided by Integrator) |
+| `Q_solar` | in | W | Solar heat gain (0 if not yet modeled) |
+| `Q_int` | in | W | Internal heat gain: occupants, appliances (0 if not yet modeled) |
+| `T_in` | **out** | °C | Indoor air temperature |
+| `T_mass` | out | °C | Thermal mass temperature (optional) |
+| `Q_loss` | out | W | Total heat loss to outdoors |
 
-### Sistem pemanas (Peran 2)
+### Heating System (Role 2 — `@MadutttYa`)
 
-| Nama | Arah | Satuan | Keterangan |
+| Name | Direction | Unit | Description |
 |---|---|---|---|
-| `T_in` | masuk | °C | Dari model rumah |
-| `T_set` | masuk | °C | Setpoint (jadwal dari Integrator) |
-| `T_amb` | masuk | °C | Diperlukan untuk COP heat pump |
-| `Q_heat` | **keluar** | W | Panas yang diberikan ke ruangan (≥ 0) |
-| `P_elec` | **keluar** | W | Daya listrik yang diserap (≥ 0) |
-| `COP` | keluar | - | `Q_heat / P_elec`; untuk pemanas resistif = 1 |
+| `T_in` | in | °C | From house model |
+| `T_set` | in | °C | Setpoint temperature (schedule from Integrator) |
+| `T_amb` | in | °C | Needed for heat pump COP |
+| `Q_heat` | **out** | W | Heat delivered to the room (≥ 0) |
+| `P_elec` | **out** | W | Electrical power drawn (≥ 0) |
+| `COP` | out | - | `Q_heat / P_elec`; for resistive heater = 1 |
 
-### Disediakan Integrator
+### Provided by Integrator (`@SYARIEFANWAR`)
 
-| Nama | Satuan | Keterangan |
+| Name | Unit | Description |
 |---|---|---|
-| `T_amb` profil | °C | Hari musim dingin tipikal dan profil tahunan (lihat `data/README.md`) |
-| `T_set` jadwal | °C | Contoh: 21 °C siang, 17 °C malam |
-| Logger | - | Mencatat semua sinyal di atas |
+| `T_amb` profile | °C | Typical winter day and annual profile (see `data/README.md`) |
+| `T_set` schedule | °C | Example: 21 °C daytime, 17 °C nighttime |
+| Logger | - | Logs all signals listed above |
 
-## 4. Parameter yang wajib terbuka (masked parameters)
+## 4. Required Exposed Parameters (Masked Parameters)
 
-| Model | Parameter | Satuan |
+| Model | Parameters | Units |
 |---|---|---|
-| Rumah | luas lantai, tinggi, U-value tiap elemen, kapasitas panas `C`, laju infiltrasi | m², m, W/m²K, J/K, ACH |
-| Pemanas | daya nominal, kurva COP vs `T_amb`, histeresis termostat | W, -, K |
+| House | floor area, height, element U-values, thermal capacitance `C`, infiltration rate | m², m, W/m²K, J/K, ACH |
+| Heater | nominal power, COP curve vs `T_amb`, thermostat hysteresis | W, -, K |
 
-## 5. Pemeriksaan kesesuaian
-Sebelum PR ke `main`, jalankan `analysis/check_interface.m` *(Integrator menambahkannya di M1)*: memastikan semua sinyal wajib ada, satuan dan tanda sesuai.
+## 5. Compliance Check
+Before opening a PR to `main`, run `analysis/check_interface.m` *(added by Integrator in M1)* to verify all required signals, units, and sign conventions match this contract.
 
-## 6. Riwayat versi
+## 6. Version History
 
-| Versi | Tanggal | Perubahan | Disetujui |
+| Version | Date | Change | Approved by |
 |---|---|---|---|
-| v0.1 | 14 Des 2026 | Draf awal disepakati di kickoff | Raiz, Michael, Syarief |
+| v0.1 | Dec 14, 2026 | Initial baseline agreed at kickoff | Raiz, Michael, Syarief |
